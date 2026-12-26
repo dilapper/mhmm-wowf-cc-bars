@@ -2,7 +2,7 @@
 ## Title: Mhmm CC Bars
 ## Notes: DEPRECATED - does not work (aura data is secret in combat). Inspired by ccc by Simon Hirsig. A WoW Forever Addon created by and for the Mhmm Guild, developed using AI. These Addons are simple, lightweight and QOL.
 ## Author: dilapper (inspired by ccc by Simon Hirsig)
-## Version: 2.0.0
+## Version: 2.0.1
 ## SavedVariablesPerCharacter: SimpleCooldownTracker_settings
 ## IconTexture: Interface\Icons\Spell_Nature_Polymorph
 
