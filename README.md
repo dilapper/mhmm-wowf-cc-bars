@@ -15,7 +15,7 @@
 >
 > **If you want this on Classic Era**, use the original: [shirsig/ccc](https://github.com/shirsig/ccc).
 >
-> If the restrictions are ever relaxed, the code here (aura-event based, v2.0.0) is a reasonable starting point. `/sct debug`, `/sct trace` and `/sct probe` were added to diagnose exactly this.
+> If the restrictions are ever relaxed, the code here (aura-event based, v2.0.0) is a reasonable starting point. `/mhmmsct debug`, `/mhmmsct trace` and `/mhmmsct probe` were added to diagnose exactly this.
 
 Progress bars for your own crowd controls (polymorph, traps, stuns, fears...) on your target, focus and nameplates.
 
@@ -32,11 +32,11 @@ It reads your crowd-control debuffs through the aura API (using the client's `CR
 
 ## Install
 
-Copy the `SimpleCooldownTracker` folder into your Forever `Interface/AddOns` directory.
+Copy the `MhmmCCBars` folder into your Forever `Interface/AddOns` directory.
 
 ## Commands
 
-`/sct` (or `/ccc`):
+`/mhmmsct` (or `/mhmmccc`):
 
 | Command | Effect |
 | --- | --- |

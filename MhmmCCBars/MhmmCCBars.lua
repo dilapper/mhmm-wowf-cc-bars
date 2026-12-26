@@ -1,4 +1,4 @@
--- SimpleCooldownTracker: crowd-control bars for the Forever client.
+-- MhmmCCBars: crowd-control bars for the Forever client.
 -- Built on aura events and duration objects, so it never needs to read
 -- "secret" values (spell IDs, combat log) that the client hides from addons.
 -- Bar look and slash commands are adapted from ccc by Simon Hirsig.
@@ -6,7 +6,7 @@
 local ADDON = ...
 
 local WIDTH, HEIGHT, MAXBARS, SPACING = 170, 16, 11, 4
-local TEXTURE = [[Interface\AddOns\SimpleCooldownTracker\bar]]
+local TEXTURE = [[Interface\AddOns\MhmmCCBars\bar]]
 local FILTER_CC = 'HARMFUL|PLAYER|CROWD_CONTROL'
 local FILTER_ALL = 'HARMFUL|PLAYER'
 
@@ -16,11 +16,11 @@ local bars, container = {}, nil
 local locked, dirty = true, true
 local TRACE = false
 
-local function Print(msg) DEFAULT_CHAT_FRAME:AddMessage('<SCT> ' .. msg) end
+local function Print(msg) DEFAULT_CHAT_FRAME:AddMessage('<Mhmm CC Bars> ' .. msg) end
 
 local function IsSecret(v) return issecretvalue ~= nil and issecretvalue(v) end
 
-local function Settings() return SimpleCooldownTracker_settings end
+local function Settings() return MhmmCCBars_settings end
 
 ---------------------------------------------------------------- bars
 
@@ -261,7 +261,7 @@ local function Unlock()
 		bar.statusbar:SetMinMaxValues(0, 1)
 		bar.statusbar:SetValue(1)
 		bar.icon:SetTexture([[Interface\Icons\INV_Misc_QuestionMark]])
-		bar.text:SetText('SCT bar')
+		bar.text:SetText('Mhmm CC bar')
 		bar.timertext:SetText(Settings().growth == 'up' and i or MAXBARS - i + 1)
 		bar:Show()
 	end
@@ -314,7 +314,7 @@ local function Debug()
 end
 
 -- Try every aura lookup the client offers against the target, so we can see
--- which (if any) still work in combat. Usage: /sct probe <spellID of a debuff you applied>
+-- which (if any) still work in combat. Usage: /mhmmsct probe <spellID of a debuff you applied>
 local function Probe(spellID)
 	local unit = 'target'
 	if not UnitExists(unit) then Print('probe: no target') return end
@@ -399,13 +399,13 @@ f:SetScript('OnEvent', function(self, event, arg1, arg2)
 		if arg1 ~= ADDON then return end
 		self:UnregisterEvent('ADDON_LOADED')
 
-		SimpleCooldownTracker_settings = SimpleCooldownTracker_settings or {}
+		MhmmCCBars_settings = MhmmCCBars_settings or {}
 		for k, v in pairs(defaults) do
-			if SimpleCooldownTracker_settings[k] == nil then SimpleCooldownTracker_settings[k] = v end
+			if MhmmCCBars_settings[k] == nil then MhmmCCBars_settings[k] = v end
 		end
 		local s = Settings()
 
-		container = CreateFrame('Frame', 'SimpleCooldownTracker', UIParent)
+		container = CreateFrame('Frame', 'MhmmCCBars', UIParent)
 		container:SetSize(WIDTH + HEIGHT, (HEIGHT + SPACING) * MAXBARS - SPACING)
 		container:SetMovable(true)
 		container:SetClampedToScreen(true)
@@ -422,16 +422,16 @@ f:SetScript('OnEvent', function(self, event, arg1, arg2)
 		for i = 1, MAXBARS do bars[i] = CreateBar() end
 		PositionBars()
 
-		SLASH_SIMPLECOOLDOWNTRACKER1 = '/sct'
-		SLASH_SIMPLECOOLDOWNTRACKER2 = '/ccc'
-		SlashCmdList.SIMPLECOOLDOWNTRACKER = Slash
+		SLASH_MHMMCCBARS1 = '/mhmmsct'
+		SLASH_MHMMCCBARS2 = '/mhmmccc'
+		SlashCmdList.MHMMCCBARS = Slash
 
 		self:RegisterEvent('UNIT_AURA')
 		self:RegisterEvent('PLAYER_TARGET_CHANGED')
 		self:RegisterEvent('PLAYER_FOCUS_CHANGED')
 		self:RegisterEvent('NAME_PLATE_UNIT_ADDED')
 		self:RegisterEvent('NAME_PLATE_UNIT_REMOVED')
-		Print('loaded - /sct')
+		Print('loaded - /mhmmsct')
 	elseif event == 'UNIT_AURA' then
 		if TRACE then Print('UNIT_AURA ' .. tostring(IsSecret(arg1) and '<secret>' or arg1) .. (RelevantUnit(arg1) and ' (relevant)' or ' (ignored)')) end
 		if RelevantUnit(arg1) then
