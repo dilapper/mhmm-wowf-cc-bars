@@ -1,3 +1,5 @@
+<img src="icon.png" alt="Mhmm CC Bars icon" width="128">
+
 # Mhmm CC Bars
 
 > ## ⚠️ Deprecated / retired — does not work on WoW Forever
